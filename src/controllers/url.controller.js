@@ -9,8 +9,10 @@ export const shortenUrl = async (req, res) => {
 
   const shortCode = await createShortUrl(url);
 
+  const baseUrl = process.env.BASE_URL;
+
   res.json({
-    shortUrl: `http://localhost:3000/${shortCode}`,
+    shortUrl: `${baseUrl}/${shortCode}`,
   });
 };
 
